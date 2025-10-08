@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LCM Master - Advanced Mathematical Learning Platform</title>
+    <meta name="description" content="Professional educational game for learning LCM (Least Common Multiple) - Designed for students grades 4-7">
+    <meta name="keywords" content="LCM, math game, education, learning, interactive, mathematics">
+    <meta name="author" content="Utsav Mishra">
+    
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E🎯%3C/text%3E%3C/svg%3E">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Professional Icons - Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Sound Effects Library -->
+    <script src="https://unpkg.com/tone@latest/build/Tone.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="LCM Master - Advanced Math Learning">
+    <meta property="og:description" content="Interactive educational platform for mastering LCM concepts">
+    <meta property="og:type" content="website">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2>Loading LCM Master...</h2>
+            <p>Preparing your mathematical adventure</p>
+        </div>
+    </div>
+
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <!-- Navigation Bar -->
+        <nav class="nav-bar">
+            <div class="nav-left">
+                <div class="app-logo">
+                    <span class="logo-icon"><i data-lucide="target"></i></span>
+                    <span class="logo-text">LCM Master Pro</span>
+                </div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-btn" id="settingsBtn" title="Settings"><i data-lucide="settings"></i></button>
+                <button class="nav-btn" id="helpBtn" title="Help"><i data-lucide="help-circle"></i></button>
+                <button class="nav-btn" id="profileBtn" title="Profile"><i data-lucide="user"></i></button>
+                <button class="nav-btn" id="aiAssistantBtn" title="AI Assistant"><i data-lucide="bot"></i></button>
+            </div>
+        </nav>
+
+        <!-- Main Dashboard -->
+        <header class="dashboard">
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="trophy"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalScore">0</span>
+                        <span class="stat-label">Total Score</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="target"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="currentLevel">1</span>
+                        <span class="stat-label">Level</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="flame"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="currentStreak">0</span>
+                        <span class="stat-label">Streak</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i data-lucide="bar-chart-3"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="accuracy">0%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                </div>
+            </div>
+            <div class="user-progress">
+                <div class="progress-info">
+                    <span class="progress-label">Progress to Next Level</span>
+                    <span class="progress-percentage" id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Screen -->
+            <div class="screen home-screen active" id="homeScreen">
+                <div class="home-hero">
+                    <div class="hero-animation">
+                        <div class="floating-numbers">
+                            <span class="floating-number">4</span>
+                            <span class="floating-number">6</span>
+                            <span class="floating-number">12</span>
+                            <span class="floating-number">8</span>
+                            <span class="floating-number">15</span>
+                        </div>
+                    </div>
+                    <div class="hero-content">
+                        <h1 class="hero-title">Master the Art of LCM</h1>
+                        <p class="hero-subtitle">Transform mathematical concepts into interactive adventures</p>
+                        <div class="hero-features">
+                            <div class="feature">
+                                <span class="feature-icon"><i data-lucide="target"></i></span>
+                                <span class="feature-text">Adaptive Learning</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon"><i data-lucide="brain"></i></span>
+                                <span class="feature-text">Smart Hints</span>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon"><i data-lucide="trending-up"></i></span>
+                                <span class="feature-text">Progress Tracking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mode-selection">
+                    <h2>Choose Your Learning Mode</h2>
+                    <div class="mode-cards">
+                        <div class="mode-card" data-mode="practice">
+                            <div class="mode-icon"><i data-lucide="play"></i></div>
+                            <h3>Practice Mode</h3>
+                            <p>Learn at your own pace with unlimited attempts</p>
+                            <div class="mode-stats">
+                                <span><i data-lucide="check"></i> Unlimited time</span>
+                                <span><i data-lucide="check"></i> Detailed explanations</span>
+                                <span><i data-lucide="check"></i> Progressive difficulty</span>
+                            </div>
+                        </div>
+                        <div class="mode-card" data-mode="challenge">
+                            <div class="mode-icon"><i data-lucide="zap"></i></div>
+                            <h3>Challenge Mode</h3>
+                            <p>Test your skills with time pressure and achievements</p>
+                            <div class="mode-stats">
+                                <span><i data-lucide="timer"></i> Timed questions</span>
+                                <span><i data-lucide="trophy"></i> Leaderboard</span>
+                                <span><i data-lucide="flame"></i> Streak bonuses</span>
+                            </div>
+                        </div>
+                        <div class="mode-card" data-mode="tutorial">
+                            <div class="mode-icon"><i data-lucide="graduation-cap"></i></div>
+                            <h3>Tutorial Mode</h3>
+                            <p>Step-by-step guided learning for beginners</p>
+                            <div class="mode-stats">
+                                <span><i data-lucide="book-open"></i> Concept explanation</span>
+                                <span><i data-lucide="user-check"></i> Guided examples</span>
+                                <span><i data-lucide="sparkles"></i> Interactive demos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Difficulty Selection Screen -->
+            <div class="screen difficulty-screen" id="difficultyScreen">
+                <div class="difficulty-header">
+                    <button class="back-btn" id="backToDashboard">← Back</button>
+                    <h2>Select Difficulty Level</h2>
+                </div>
+                <div class="difficulty-grid">
+                    <div class="difficulty-card" data-difficulty="beginner">
+                        <div class="difficulty-badge">🌱</div>
+                        <h3>Beginner</h3>
+                        <div class="difficulty-range">Numbers 2-10</div>
+                        <div class="difficulty-description">
+                            Perfect for first-time learners. Simple numbers with clear patterns.
+                        </div>
+                        <div class="difficulty-stats">
+                            <div class="stat">
+                                <span class="stat-icon">🎯</span>
+                                <span>5-10 questions</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-icon">⏱️</span>
+                                <span>No time limit</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="difficulty-card" data-difficulty="intermediate">
+                        <div class="difficulty-badge">🔥</div>
+                        <h3>Intermediate</h3>
+                        <div class="difficulty-range">Numbers 5-20</div>
+                        <div class="difficulty-description">
+                            Build confidence with moderate complexity and strategic thinking.
+                        </div>
+                        <div class="difficulty-stats">
+                            <div class="stat">
+                                <span class="stat-icon">🎯</span>
+                                <span>10-15 questions</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-icon">⏱️</span>
+                                <span>30 seconds per question</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="difficulty-card" data-difficulty="advanced">
+                        <div class="difficulty-badge">⚡</div>
+                        <h3>Advanced</h3>
+                        <div class="difficulty-range">Numbers 10-50</div>
+                        <div class="difficulty-description">
+                            Challenge yourself with complex numbers and quick thinking.
+                        </div>
+                        <div class="difficulty-stats">
+                            <div class="stat">
+                                <span class="stat-icon">🎯</span>
+                                <span>15-20 questions</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-icon">⏱️</span>
+                                <span>20 seconds per question</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="difficulty-card" data-difficulty="expert">
+                        <div class="difficulty-badge">💎</div>
+                        <h3>Expert</h3>
+                        <div class="difficulty-range">Numbers 20-100</div>
+                        <div class="difficulty-description">
+                            Master-level challenges for mathematical excellence.
+                        </div>
+                        <div class="difficulty-stats">
+                            <div class="stat">
+                                <span class="stat-icon">🎯</span>
+                                <span>20+ questions</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-icon">⏱️</span>
+                                <span>15 seconds per question</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div class="screen game-screen" id="gameScreen">
+                <div class="game-header">
+                    <div class="game-controls">
+                        <button class="control-btn" id="pauseBtn" title="Pause">⏸️</button>
+                        <button class="control-btn" id="hintBtn" title="Hint">💡</button>
+                        <button class="control-btn" id="skipBtn" title="Skip">⏭️</button>
+                    </div>
+                    <div class="game-progress">
+                        <div class="question-counter">
+                            <span id="currentQuestionNum">1</span> / <span id="totalQuestions">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="gameProgressBar"></div>
+                        </div>
+                    </div>
+                    <div class="game-timer" id="gameTimer">
+                        <div class="timer-icon">⏱️</div>
+                        <span class="timer-value" id="timerValue">30</span>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-visual">
+                        <div class="mathematical-expression">
+                            <div class="number-display">
+                                <div class="number-card" id="number1">
+                                    <div class="number-value">12</div>
+                                    <div class="number-factors" id="factors1">Factors: 1, 2, 3, 4, 6, 12</div>
+                                </div>
+                            </div>
+                            <div class="operation-symbol">
+                                <div class="lcm-indicator">
+                                    <span class="operation-text">LCM</span>
+                                    <div class="operation-explanation">Least Common Multiple</div>
+                                </div>
+                            </div>
+                            <div class="number-display">
+                                <div class="number-card" id="number2">
+                                    <div class="number-value">8</div>
+                                    <div class="number-factors" id="factors2">Factors: 1, 2, 4, 8</div>
+                                </div>
+                            </div>
+                            <div class="equals-symbol">=</div>
+                            <div class="result-placeholder">?</div>
+                        </div>
+                    </div>
+
+                    <div class="question-prompt">
+                        <h2>Find the LCM of <span class="highlight-number" id="promptNum1">12</span> and <span class="highlight-number" id="promptNum2">8</span></h2>
+                        <p class="question-helper">Choose the smallest number that both numbers can divide into evenly</p>
+                    </div>
+
+                    <div class="answer-options">
+                        <div class="options-grid" id="optionsGrid">
+                            <!-- Options will be generated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="learning-aids">
+                        <div class="hint-panel" id="hintPanel">
+                            <div class="hint-header">
+                                <span class="hint-icon">💡</span>
+                                <span class="hint-title">Smart Hint</span>
+                            </div>
+                            <div class="hint-content" id="hintContent">
+                                <!-- Hint content will be populated dynamically -->
+                            </div>
+                        </div>
+
+                        <div class="step-by-step" id="stepByStepGuide">
+                            <h4>How to solve this:</h4>
+                            <ol id="solutionSteps">
+                                <!-- Steps will be populated dynamically -->
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div class="screen results-screen" id="resultsScreen">
+                <div class="results-header">
+                    <div class="result-animation" id="resultAnimation">
+                        <div class="celebration-particles"></div>
+                    </div>
+                    <div class="result-status" id="resultStatus">
+                        <div class="status-icon" id="statusIcon">🎉</div>
+                        <h2 class="status-message" id="statusMessage">Excellent Work!</h2>
+                        <p class="status-details" id="statusDetails">You're mastering LCM concepts!</p>
+                    </div>
+                </div>
+
+                <div class="detailed-feedback">
+                    <div class="feedback-card correct" id="correctFeedback">
+                        <div class="feedback-icon">✅</div>
+                        <div class="feedback-content">
+                            <h3>Correct Answer!</h3>
+                            <div class="solution-breakdown" id="solutionBreakdown">
+                                <!-- Detailed solution explanation -->
+                            </div>
+                            <div class="points-earned">
+                                <span class="points-text">Points Earned:</span>
+                                <span class="points-value" id="pointsValue">+25</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feedback-card incorrect" id="incorrectFeedback">
+                        <div class="feedback-icon">❌</div>
+                        <div class="feedback-content">
+                            <h3>Learning Opportunity</h3>
+                            <div class="mistake-analysis" id="mistakeAnalysis">
+                                <!-- Analysis of the mistake -->
+                            </div>
+                            <div class="correct-solution" id="correctSolution">
+                                <!-- Show correct solution -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-metrics">
+                    <div class="metric">
+                        <div class="metric-icon">🎯</div>
+                        <div class="metric-info">
+                            <span class="metric-value" id="currentAccuracy">87%</span>
+                            <span class="metric-label">Accuracy</span>
+                        </div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-icon">🔥</div>
+                        <div class="metric-info">
+                            <span class="metric-value" id="currentStreak2">5</span>
+                            <span class="metric-label">Streak</span>
+                        </div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-icon">⚡</div>
+                        <div class="metric-info">
+                            <span class="metric-value" id="averageTime">18s</span>
+                            <span class="metric-label">Avg Time</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn secondary" id="reviewBtn">📚 Review Concept</button>
+                    <button class="action-btn primary" id="continueBtn">Continue Learning →</button>
+                </div>
+            </div>
+
+            <!-- Final Results Screen -->
+            <div class="screen final-results-screen" id="finalResultsScreen">
+                <div class="completion-celebration">
+                    <div class="trophy-animation">🏆</div>
+                    <h1 class="completion-title">Mission Complete!</h1>
+                    <p class="completion-subtitle">You've successfully completed your LCM learning journey</p>
+                </div>
+
+                <div class="performance-summary">
+                    <div class="summary-stats">
+                        <div class="summary-card">
+                            <div class="summary-icon">📊</div>
+                            <div class="summary-data">
+                                <span class="summary-value" id="finalScoreValue">1,250</span>
+                                <span class="summary-label">Total Score</span>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">✅</div>
+                            <div class="summary-data">
+                                <span class="summary-value" id="finalCorrectCount">15/20</span>
+                                <span class="summary-label">Correct Answers</span>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">⏱️</div>
+                            <div class="summary-data">
+                                <span class="summary-value" id="finalTotalTime">4m 32s</span>
+                                <span class="summary-label">Total Time</span>
+                            </div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="summary-icon">🏅</div>
+                            <div class="summary-data">
+                                <span class="summary-value" id="finalGrade">A</span>
+                                <span class="summary-label">Grade</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-showcase" id="achievementShowcase">
+                    <h3>Achievements Unlocked!</h3>
+                    <div class="achievements-grid">
+                        <!-- Achievements will be populated dynamically -->
+                    </div>
+                </div>
+
+                <div class="next-steps">
+                    <h3>What's Next?</h3>
+                    <div class="next-options">
+                        <div class="next-option" data-action="retry">
+                            <div class="option-icon">🔄</div>
+                            <h4>Play Again</h4>
+                            <p>Try a different difficulty level</p>
+                        </div>
+                        <div class="next-option" data-action="leaderboard">
+                            <div class="option-icon">🏆</div>
+                            <h4>View Leaderboard</h4>
+                            <p>See how you rank against others</p>
+                        </div>
+                        <div class="next-option" data-action="new-topic">
+                            <div class="option-icon">📚</div>
+                            <h4>New Topic</h4>
+                            <p>Explore HCF or Algebra next</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Screen -->
+            <div class="screen leaderboard-screen" id="leaderboardScreen">
+                <div class="leaderboard-header">
+                    <button class="back-btn" id="backFromLeaderboard">← Back</button>
+                    <h2>🏆 Global Leaderboard</h2>
+                    <div class="leaderboard-filters">
+                        <button class="filter-btn active" data-filter="all">All Time</button>
+                        <button class="filter-btn" data-filter="week">This Week</button>
+                        <button class="filter-btn" data-filter="month">This Month</button>
+                    </div>
+                </div>
+
+                <div class="leaderboard-content">
+                    <div class="top-players">
+                        <div class="podium">
+                            <div class="podium-place second" id="secondPlace">
+                                <div class="player-avatar">🥈</div>
+                                <div class="player-name">Alex</div>
+                                <div class="player-score">2,890</div>
+                            </div>
+                            <div class="podium-place first" id="firstPlace">
+                                <div class="player-avatar">🥇</div>
+                                <div class="player-name">Emma</div>
+                                <div class="player-score">3,210</div>
+                            </div>
+                            <div class="podium-place third" id="thirdPlace">
+                                <div class="player-avatar">🥉</div>
+                                <div class="player-name">Sam</div>
+                                <div class="player-score">2,650</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rankings-list" id="rankingsList">
+                        <!-- Rankings will be populated dynamically -->
+                    </div>
+
+                    <div class="user-rank-card" id="userRankCard">
+                        <div class="rank-info">
+                            <span class="user-position">#12</span>
+                            <span class="user-name">You</span>
+                            <span class="user-score">1,250</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Modals and Overlays -->
+        <div class="modal-overlay" id="modalOverlay">
+            <!-- AI Assistant Modal -->
+            <div class="modal ai-assistant-modal" id="aiAssistantModal" style="display: none;">
+                <div class="modal-header">
+                    <h3><i data-lucide="bot"></i> AI Math Assistant</h3>
+                    <button class="modal-close" id="closeAIAssistant">×</button>
+                </div>
+                <div class="modal-content">
+                    <div class="ai-chat-container">
+                        <div class="ai-messages" id="aiMessages">
+                            <div class="ai-message assistant">
+                                <div class="message-avatar"><i data-lucide="bot"></i></div>
+                                <div class="message-content">
+                                    <p>Hi! I'm your AI math assistant. I can help you understand LCM concepts, provide step-by-step solutions, and answer any questions you have about mathematics.</p>
+                                    <p>What would you like to learn today?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ai-input-container">
+                            <input type="text" id="aiInput" placeholder="Ask me anything about LCM or math..." class="ai-input">
+                            <button id="sendAIMessage" class="ai-send-btn"><i data-lucide="send"></i></button>
+                        </div>
+                        <div class="ai-quick-questions">
+                            <button class="quick-question-btn">What is LCM?</button>
+                            <button class="quick-question-btn">How to find LCM?</button>
+                            <button class="quick-question-btn">LCM examples</button>
+                            <button class="quick-question-btn">Tips for this question</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal settings-modal" id="settingsModal">
+                <div class="modal-header">
+                    <h3><i data-lucide="settings"></i> Settings</h3>
+                    <button class="modal-close" id="closeSettings">×</button>
+                </div>
+                <div class="modal-content">
+                    <div class="setting-group">
+                        <label class="setting-label">Sound Effects</label>
+                        <div class="toggle-switch" id="soundToggle2">
+                            <input type="checkbox" id="soundEnabled" checked>
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label class="setting-label">Show Hints Automatically</label>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="autoHints">
+                            <span class="toggle-slider"></span>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label class="setting-label">Animation Speed</label>
+                        <select class="setting-select" id="animationSpeed">
+                            <option value="slow">Slow</option>
+                            <option value="normal" selected>Normal</option>
+                            <option value="fast">Fast</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label class="setting-label">Theme</label>
+                        <select class="setting-select" id="themeSelect">
+                            <option value="default">Default</option>
+                            <option value="dark">Dark Mode</option>
+                            <option value="colorful">Colorful</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification System -->
+        <div class="notification-container" id="notificationContainer">
+            <!-- Notifications will be added dynamically -->
+        </div>
+
+        <!-- Loading States -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Processing your answer...</p>
+        </div>
+    </div>
+
+    <script src="assets/js/sound-effects.js"></script>
+    <script src="assets/js/ai-assistant-client.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "lcm-master-pro",
+  "version": "1.0.0",
+  "description": "Advanced mathematical learning platform for LCM concepts",
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report"
+  },
+  "dependencies": {
+    "@testsprite/testsprite-mcp": "^0.0.14"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}

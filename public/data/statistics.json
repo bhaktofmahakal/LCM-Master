@@ -1,0 +1,17 @@
+{
+    "total_games_played": 2,
+    "total_questions_answered": 20,
+    "average_accuracy": 0,
+    "difficulty_distribution": {
+        "beginner": 0,
+        "intermediate": 2,
+        "advanced": 0,
+        "expert": 0
+    },
+    "mode_distribution": {
+        "practice": 0,
+        "challenge": 0,
+        "tutorial": 0
+    },
+    "last_updated": "2025-10-07T17:04:23+02:00"
+}

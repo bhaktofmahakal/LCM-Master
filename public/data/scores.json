@@ -1,0 +1,26 @@
+[
+    {
+        "id": "68e52be4b59539.20760393_9876",
+        "playerName": "TestPlayer",
+        "score": 1250,
+        "difficulty": "intermediate",
+        "accuracy": 87.5,
+        "gameId": "test_1759849444643",
+        "timestamp": "2025-10-07T17:04:04+02:00",
+        "ip": "::1",
+        "userAgent": "\"Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/125.0.6422.112 Safari\/537.36\"",
+        "totalTime": 120000
+    },
+    {
+        "id": "68e52bf7c91e44.49071989_1166",
+        "playerName": "TestPlayer",
+        "score": 1250,
+        "difficulty": "intermediate",
+        "accuracy": 87.5,
+        "gameId": "test_1759849463798",
+        "timestamp": "2025-10-07T17:04:23+02:00",
+        "ip": "::1",
+        "userAgent": "\"Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/125.0.6422.112 Safari\/537.36\"",
+        "totalTime": 120000
+    }
+]

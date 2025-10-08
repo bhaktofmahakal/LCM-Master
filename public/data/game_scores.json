@@ -1,0 +1,13 @@
+[
+    {
+        "id": "68e52592ace49",
+        "playerName": "Test Player",
+        "score": 85,
+        "accuracy": 80,
+        "difficulty": "medium",
+        "questionsAnswered": 10,
+        "correctAnswers": 8,
+        "timestamp": "2025-10-07 16:37:06",
+        "ip": "::1"
+    }
+]
