@@ -1057,10 +1057,11 @@ body {
 
 .celebration-particles::before,
 .celebration-particles::after {
-    content: '🎉';
+    content: '★';
     position: absolute;
     font-size: var(--text-2xl);
     animation: celebrate 2s ease-out infinite;
+    color: var(--warning);
 }
 
 .celebration-particles::before {
@@ -2283,6 +2284,165 @@ input:checked + .toggle-slider:before {
     }
 }
 
+/* Theme Variations */
+/* Dark Mode */
+body.theme-dark {
+    --white: #1a1a1a;
+    --gray-50: #111827;
+    --gray-100: #1f2937;
+    --gray-200: #374151;
+    --gray-300: #4b5563;
+    --gray-400: #6b7280;
+    --gray-500: #9ca3af;
+    --gray-600: #d1d5db;
+    --gray-700: #e5e7eb;
+    --gray-800: #f3f4f6;
+    --gray-900: #f9fafb;
+    
+    /* Dark mode specific gradients */
+    --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --secondary-gradient: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+    --success-gradient: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+    --warning-gradient: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+    --danger-gradient: linear-gradient(135deg, #dc2626 0%, #ef4444 100%);
+    
+    background: #111827;
+    color: #f9fafb;
+}
+
+body.theme-dark .game-container {
+    background: #1f2937;
+    border: 1px solid #374151;
+}
+
+body.theme-dark .nav-bar {
+    background: rgba(31, 41, 55, 0.95);
+    border-bottom: 1px solid #374151;
+}
+
+body.theme-dark .dashboard {
+    background: #1f2937;
+    border: 1px solid #374151;
+}
+
+body.theme-dark .stat-card {
+    background: rgba(75, 85, 99, 0.1);
+    border: 1px solid #374151;
+    color: #f9fafb;
+}
+
+body.theme-dark .mode-card,
+body.theme-dark .difficulty-card {
+    background: #374151;
+    border: 2px solid #4b5563;
+    color: #f9fafb;
+}
+
+body.theme-dark .mode-card:hover,
+body.theme-dark .difficulty-card:hover {
+    border-color: #6b7280;
+    background: #4b5563;
+}
+
+body.theme-dark .modal {
+    background: #1f2937;
+    border: 1px solid #374151;
+}
+
+body.theme-dark .modal-header {
+    border-bottom: 1px solid #374151;
+    color: #f9fafb;
+}
+
+body.theme-dark .game-question {
+    background: #374151;
+    color: #f9fafb;
+}
+
+body.theme-dark .option-btn {
+    background: #4b5563;
+    border: 2px solid #6b7280;
+    color: #f9fafb;
+}
+
+body.theme-dark .option-btn:hover {
+    background: #6b7280;
+    border-color: #9ca3af;
+}
+
+body.theme-dark .setting-group label {
+    color: #f9fafb;
+}
+
+body.theme-dark .setting-select {
+    background: #374151;
+    border: 1px solid #4b5563;
+    color: #f9fafb;
+}
+
+body.theme-dark .toggle-slider {
+    background-color: #4b5563;
+}
+
+body.theme-dark input:checked + .toggle-slider {
+    background: var(--primary-gradient);
+}
+
+/* Colorful Theme */
+body.theme-colorful {
+    --primary-gradient: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+    --secondary-gradient: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+    --success-gradient: linear-gradient(135deg, #54a0ff 0%, #5f27cd 100%);
+    --warning-gradient: linear-gradient(135deg, #ff9f43 0%, #ff6b6b 100%);
+    --danger-gradient: linear-gradient(135deg, #fc5c65 0%, #fd79a8 100%);
+    
+    background: linear-gradient(45deg, #fff5f5, #f0fff4, #f0f8ff, #fdf6e3);
+    background-size: 400% 400%;
+    animation: colorfulBg 10s ease infinite;
+}
+
+@keyframes colorfulBg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body.theme-colorful .game-container {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+body.theme-colorful .mode-card,
+body.theme-colorful .difficulty-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+body.theme-colorful .mode-card:hover,
+body.theme-colorful .difficulty-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+body.theme-colorful .stat-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+body.theme-colorful .nav-bar {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+body.theme-colorful .modal {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(15px);
+}
+
 /* High Contrast Support */
 @media (prefers-contrast: high) {
     :root {
@@ -2321,4 +2481,556 @@ input:checked + .toggle-slider:before {
         background: white !important;
         color: black !important;
     }
+}
+
+/* ===============================================
+   THEME SUPPORT - Dark Mode and Colorful
+   =============================================== */
+
+/* DARK THEME */
+.theme-dark {
+    --primary-color: #3b82f6;
+    --secondary-color: #1e40af;
+    --background: #111827;
+    --surface: #1f2937;
+    --surface-secondary: #374151;
+    --text: #f9fafb;
+    --text-secondary: #d1d5db;
+    --border: #4b5563;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --gradient: linear-gradient(135deg, #1f2937, #111827);
+    --card-gradient: linear-gradient(135deg, #374151, #1f2937);
+}
+
+.theme-dark body {
+    background: var(--background);
+    color: var(--text);
+}
+
+.theme-dark .header-nav {
+    background: var(--surface);
+    border-bottom-color: var(--border);
+}
+
+.theme-dark .nav-brand {
+    color: var(--text);
+}
+
+.theme-dark .stats-dashboard {
+    background: var(--surface);
+}
+
+.theme-dark .stat-item {
+    background: var(--surface-secondary);
+    color: var(--text);
+}
+
+.theme-dark .progress-section {
+    background: var(--surface);
+}
+
+.theme-dark .hero-section {
+    background: var(--gradient);
+}
+
+.theme-dark .hero-content h1 {
+    color: var(--text);
+}
+
+.theme-dark .hero-content p {
+    color: var(--text-secondary);
+}
+
+.theme-dark .feature-grid .feature-item {
+    background: var(--surface-secondary);
+    color: var(--text);
+}
+
+.theme-dark .mode-selection .mode-card {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.theme-dark .mode-card:hover {
+    background: var(--surface-secondary);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px var(--shadow);
+}
+
+.theme-dark .modal {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.theme-dark .modal-header {
+    border-bottom-color: var(--border);
+}
+
+.theme-dark .setting-item {
+    border-bottom-color: var(--border);
+}
+
+.theme-dark .setting-item label {
+    color: var(--text);
+}
+
+.theme-dark input, .theme-dark select {
+    background: var(--surface-secondary);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.theme-dark input:focus, .theme-dark select:focus {
+    border-color: var(--primary-color);
+}
+
+/* Dark theme AI assistant */
+.theme-dark #aiAssistantModal {
+    background: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+.theme-dark #aiMessages {
+    background: linear-gradient(135deg, #374151, #1f2937);
+}
+
+.theme-dark .ai-message.user .message-content {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+}
+
+.theme-dark .ai-message.assistant .message-content {
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+    color: #f9fafb;
+}
+
+/* COLORFUL THEME */
+.theme-colorful {
+    --primary-color: #8b5cf6;
+    --secondary-color: #7c3aed;
+    --background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    --surface: rgba(255, 255, 255, 0.9);
+    --surface-secondary: rgba(255, 255, 255, 0.8);
+    --text: #2c3e50;
+    --text-secondary: #34495e;
+    --border: rgba(44, 62, 80, 0.2);
+    --shadow: rgba(0, 0, 0, 0.2);
+    --card-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+}
+
+.theme-colorful body {
+    background: var(--background);
+    background-size: 400% 400%;
+    animation: colorfulGradient 10s ease infinite;
+    color: var(--text);
+}
+
+@keyframes colorfulGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.theme-colorful .header-nav {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.theme-colorful .nav-brand {
+    color: var(--text);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.theme-colorful .stats-dashboard {
+    background: var(--surface);
+    backdrop-filter: blur(15px);
+}
+
+.theme-colorful .stat-item {
+    background: var(--surface-secondary);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    transition: all 0.3s ease;
+}
+
+.theme-colorful .stat-item:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 25px var(--shadow);
+}
+
+.theme-colorful .progress-section {
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+}
+
+.theme-colorful .hero-section {
+    background: transparent;
+}
+
+body.theme-colorful .floating-number {
+    color: rgba(102, 126, 234, 0.3);
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.5);
+}
+
+body.theme-colorful .floating-number:nth-child(odd) {
+    color: rgba(255, 107, 107, 0.25);
+}
+
+body.theme-colorful .floating-number:nth-child(even) {
+    color: rgba(78, 205, 196, 0.25);
+}
+
+.theme-colorful .feature-grid .feature-item {
+    background: var(--surface-secondary);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    transition: all 0.3s ease;
+}
+
+.theme-colorful .feature-item:hover {
+    background: var(--surface);
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.theme-colorful .mode-selection .mode-card {
+    background: var(--surface);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: all 0.3s ease;
+}
+
+.theme-colorful .mode-card:hover {
+    background: rgba(255, 255, 255, 0.95);
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 15px 40px var(--shadow);
+}
+
+.theme-colorful .modal {
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.theme-colorful .modal-header {
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.theme-colorful .modal-header h3 {
+    color: var(--text);
+}
+
+.theme-colorful .modal-close {
+    color: var(--text);
+}
+
+.theme-colorful .modal-close:hover {
+    background: rgba(44, 62, 80, 0.1);
+    color: var(--text);
+}
+
+.theme-colorful .setting-group {
+    border-bottom: 1px solid var(--border);
+}
+
+.theme-colorful .setting-label {
+    color: var(--text);
+}
+
+.theme-colorful input, .theme-colorful select {
+    background: var(--surface-secondary);
+    color: var(--text);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(5px);
+}
+
+.theme-colorful input:focus, .theme-colorful select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+/* Additional colorful theme styles for UI elements */
+.theme-colorful .nav-btn {
+    background: var(--surface-secondary);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.theme-colorful .nav-btn:hover {
+    background: var(--surface);
+    color: var(--text);
+    transform: translateY(-1px);
+}
+
+.theme-colorful .hero-title {
+    color: var(--text);
+    text-shadow: 0 2px 10px rgba(44, 62, 80, 0.3);
+}
+
+.theme-colorful .hero-subtitle {
+    color: var(--text-secondary);
+}
+
+.theme-colorful .mode-selection h2 {
+    color: var(--text);
+    text-shadow: 0 1px 5px rgba(44, 62, 80, 0.2);
+}
+
+.theme-colorful .feature-text {
+    color: var(--text);
+}
+
+.theme-colorful .dashboard {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+}
+
+.theme-colorful .stat-value {
+    color: var(--text);
+}
+
+.theme-colorful .stat-label {
+    color: var(--text-secondary);
+}
+
+.theme-colorful .progress-label {
+    color: var(--text);
+}
+
+.theme-colorful .progress-percentage {
+    color: var(--text);
+}
+
+/* Colorful theme AI assistant */
+.theme-colorful #aiAssistantModal {
+    background: linear-gradient(135deg, rgba(147, 51, 234, 0.3), rgba(79, 70, 229, 0.3));
+    backdrop-filter: blur(15px);
+}
+
+.theme-colorful #aiMessages {
+    background: linear-gradient(135deg, rgba(147, 51, 234, 0.2), rgba(79, 70, 229, 0.2));
+}
+
+.theme-colorful .ai-message.user .message-content {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: white;
+}
+
+.theme-colorful .ai-message.assistant .message-content {
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
+    color: white;
+}
+
+/* Colorful theme game elements - improving visibility */
+.theme-colorful .question-area,
+.theme-colorful .question-card {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(99, 102, 241, 0.4);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    color: #111827;
+    font-weight: 600;
+}
+
+.theme-colorful .answer-options {
+    background: transparent;
+}
+
+.theme-colorful .option-button,
+.theme-colorful .answer-btn {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(15px);
+    color: #111827;
+    border: 2px solid rgba(99, 102, 241, 0.4);
+    font-weight: 700;
+    font-size: 18px;
+    text-shadow: none;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.theme-colorful .option-button:hover,
+.theme-colorful .answer-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    color: #000000;
+    border-color: rgba(99, 102, 241, 0.8);
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.theme-colorful .option-button.correct {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border-color: #10b981;
+}
+
+.theme-colorful .option-button.incorrect {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border-color: #ef4444;
+}
+
+.theme-colorful .game-controls {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.theme-colorful .control-button,
+.theme-colorful .game-button {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    color: #111827;
+    border: 2px solid rgba(99, 102, 241, 0.4);
+    font-weight: 600;
+}
+
+.theme-colorful .control-button:hover,
+.theme-colorful .game-button:hover {
+    background: rgba(255, 255, 255, 0.95);
+    color: #111827;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.theme-colorful .score-display,
+.theme-colorful .timer-display {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(15px);
+    color: #111827;
+    border: 2px solid rgba(99, 102, 241, 0.4);
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.theme-colorful .hint-section {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(99, 102, 241, 0.4);
+    color: #111827;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.theme-colorful .hint-header {
+    color: #6366f1;
+    font-weight: 700;
+}
+
+.theme-colorful .mathematical-display,
+.theme-colorful .lcm-visual {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    color: #1f2937;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.theme-colorful .factor-display {
+    background: rgba(124, 58, 237, 0.1);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    color: #6366f1;
+    font-weight: 600;
+}
+
+.theme-colorful .progress-bar {
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.theme-colorful .progress-fill {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+
+.theme-colorful .notification {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+    color: #1f2937;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.theme-colorful .notification.success {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(5, 150, 105, 0.9));
+    color: white;
+    border-color: #10b981;
+}
+
+.theme-colorful .notification.error {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.9), rgba(220, 38, 38, 0.9));
+    color: white;
+    border-color: #ef4444;
+}
+
+/* Additional colorful theme text visibility improvements */
+.theme-colorful h1,
+.theme-colorful h2,
+.theme-colorful h3,
+.theme-colorful h4,
+.theme-colorful p,
+.theme-colorful span,
+.theme-colorful div {
+    color: #111827 !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+}
+
+.theme-colorful .math-display,
+.theme-colorful .mathematical-display {
+    background: rgba(255, 255, 255, 0.98) !important;
+    color: #111827 !important;
+    border: 2px solid rgba(99, 102, 241, 0.4) !important;
+    font-weight: 800 !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12) !important;
+}
+
+.theme-colorful .stats-header,
+.theme-colorful .stats-card {
+    background: rgba(255, 255, 255, 0.98) !important;
+    color: #111827 !important;
+    border: 2px solid rgba(99, 102, 241, 0.4) !important;
+    backdrop-filter: blur(20px) !important;
+    font-weight: 700 !important;
+}
+
+.theme-colorful nav,
+.theme-colorful .header {
+    background: rgba(255, 255, 255, 0.98) !important;
+    color: #111827 !important;
+    border-bottom: 2px solid rgba(99, 102, 241, 0.4) !important;
+    backdrop-filter: blur(20px) !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+}
+
+.theme-colorful nav button {
+    background: rgba(255, 255, 255, 0.9) !important;
+    color: #111827 !important;
+    border: 2px solid rgba(99, 102, 241, 0.3) !important;
+    font-weight: 600 !important;
+}
+
+.theme-colorful nav button:hover {
+    background: rgba(255, 255, 255, 1) !important;
+    color: #000000 !important;
+    border-color: rgba(99, 102, 241, 0.8) !important;
+}
+
+.theme-colorful .timer {
+    background: rgba(255, 255, 255, 0.96) !important;
+    color: #111827 !important;
+    border: 2px solid rgba(239, 68, 68, 0.4) !important;
+    font-weight: 800 !important;
+}
+
+.theme-colorful .question-counter {
+    background: rgba(255, 255, 255, 0.96) !important;
+    color: #111827 !important;
+    border: 2px solid rgba(99, 102, 241, 0.4) !important;
+    font-weight: 700 !important;
 }

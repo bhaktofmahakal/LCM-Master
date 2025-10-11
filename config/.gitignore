@@ -1,0 +1,40 @@
+# Environment variables
+.env
+
+# Database backups
+*.sql.backup
+database_backups/
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Node modules (if using build tools)
+node_modules/
+npm-debug.log*
+
+# Production builds
+dist/
+build/
+
+# Cache
+.cache/

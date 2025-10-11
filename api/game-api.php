@@ -42,6 +42,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit();
 }
 
+// EMERGENCY SHUTDOWN: Block all AI-related requests to prevent infinite loops
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $input = file_get_contents('php://input');
+    if (!empty($input)) {
+        $data = json_decode($input, true);
+        if (isset($data['action']) && in_array($data['action'], ['ai_chat', 'ai_query', 'send_message', 'get_ai_response'])) {
+            echo json_encode([
+                'success' => true,
+                'response' => 'AI functionality is temporarily disabled to prevent performance issues.',
+                'timestamp' => date('c')
+            ]);
+            exit;
+        }
+    }
+}
+
 /**
  * Advanced Game API Class with MySQL Integration
  * Handles all backend operations with comprehensive error handling and validation

@@ -15,13 +15,13 @@ const GAME_CONFIG = {
         tutorial: { hasTimer: false, saveScore: false, showHints: true, guided: true }
     },
     achievements: {
-        firstCorrect: { id: 'first_correct', name: 'First Success', icon: '🎯', description: 'Answer your first question correctly' },
-        streak5: { id: 'streak_5', name: 'Hot Streak', icon: '🔥', description: 'Get 5 correct answers in a row' },
-        streak10: { id: 'streak_10', name: 'Unstoppable', icon: '⚡', description: 'Get 10 correct answers in a row' },
-        speedDemon: { id: 'speed_demon', name: 'Speed Demon', icon: '💨', description: 'Answer 5 questions in under 10 seconds each' },
-        perfectGame: { id: 'perfect_game', name: 'Perfect Game', icon: '💎', description: 'Complete a game with 100% accuracy' },
-        mathematician: { id: 'mathematician', name: 'Mathematician', icon: '🧮', description: 'Complete 10 games' },
-        expert: { id: 'expert_level', name: 'Expert Level', icon: '🏆', description: 'Complete expert difficulty' }
+        firstCorrect: { id: 'first_correct', name: 'First Success', icon: 'target', description: 'Answer your first question correctly' },
+        streak5: { id: 'streak_5', name: 'Hot Streak', icon: 'zap', description: 'Get 5 correct answers in a row' },
+        streak10: { id: 'streak_10', name: 'Unstoppable', icon: 'trending-up', description: 'Get 10 correct answers in a row' },
+        speedDemon: { id: 'speed_demon', name: 'Speed Demon', icon: 'clock', description: 'Answer 5 questions in under 10 seconds each' },
+        perfectGame: { id: 'perfect_game', name: 'Perfect Game', icon: 'star', description: 'Complete a game with 100% accuracy' },
+        mathematician: { id: 'mathematician', name: 'Mathematician', icon: 'calculator', description: 'Complete 10 games' },
+        expert: { id: 'expert_level', name: 'Expert Level', icon: 'award', description: 'Complete expert difficulty' }
     },
     soundEffects: {
         correct: { frequency: 523.25, duration: 0.2, type: 'sine' },
@@ -31,11 +31,11 @@ const GAME_CONFIG = {
     }
 };
 
-// Advanced LCM Game Class
+// LCM Game Engine Class
 class LCMGameEngine {
     constructor() {
         this.initializeState();
-        this.initializeAdvancedSystems();
+        this.initializeSystems();
         this.initializeEventListeners();
         this.initializeServiceWorker();
         this.loadUserData();
@@ -92,8 +92,8 @@ class LCMGameEngine {
         this.progressAnimationFrame = null;
     }
 
-    async initializeAdvancedSystems() {
-        // Initialize professional sound effects system
+    async initializeSystems() {
+        // Initialize sound effects system
         try {
             if (typeof SoundEffectsEngine !== 'undefined') {
                 soundEngine = new SoundEffectsEngine();
@@ -106,8 +106,7 @@ class LCMGameEngine {
         // Initialize professional icons
         this.initializeLucideIcons();
         
-        // Initialize AI assistant
-        this.aiAssistant = new AIAssistantClient();
+        // AI assistant will be initialized globally in ai-assistant-client.js
     }
     
     initializeFallbackAudio() {
@@ -139,8 +138,61 @@ class LCMGameEngine {
         window.addEventListener('focus', this.handleWindowFocus.bind(this));
         window.addEventListener('blur', this.handleWindowBlur.bind(this));
 
+        // Settings change events for real-time updates
+        this.initializeSettingsListeners();
+
         // Prevent context menu on game area
         document.querySelector('.game-container')?.addEventListener('contextmenu', e => e.preventDefault());
+    }
+
+    initializeSettingsListeners() {
+        // Set up listeners after DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            this.setupSettingsChangeListeners();
+        });
+        
+        // Also set them up now in case DOM is already ready
+        if (document.readyState === 'loading') {
+            // DOM hasn't finished loading
+            return;
+        }
+        this.setupSettingsChangeListeners();
+    }
+
+    setupSettingsChangeListeners() {
+        const themeSelect = document.getElementById('themeSelect');
+        const soundToggle = document.getElementById('soundEnabled');
+        const autoHints = document.getElementById('autoHints');
+        const animationSpeed = document.getElementById('animationSpeed');
+
+        if (themeSelect) {
+            themeSelect.addEventListener('change', () => {
+                this.userData.settings.theme = themeSelect.value;
+                this.applyTheme();
+                this.saveUserData();
+            });
+        }
+
+        if (soundToggle) {
+            soundToggle.addEventListener('change', () => {
+                this.userData.settings.soundEnabled = soundToggle.checked;
+                this.saveUserData();
+            });
+        }
+
+        if (autoHints) {
+            autoHints.addEventListener('change', () => {
+                this.userData.settings.autoHints = autoHints.checked;
+                this.saveUserData();
+            });
+        }
+
+        if (animationSpeed) {
+            animationSpeed.addEventListener('change', () => {
+                this.userData.settings.animationSpeed = animationSpeed.value;
+                this.saveUserData();
+            });
+        }
     }
 
     initializeServiceWorker() {
@@ -199,7 +251,7 @@ class LCMGameEngine {
 
         if (elements.totalScore) elements.totalScore.textContent = this.userData.totalScore.toLocaleString();
         if (elements.currentLevel) elements.currentLevel.textContent = this.calculateLevel();
-        if (elements.currentStreak) elements.currentStreak.textContent = this.gameState.streak;
+        if (elements.currentStreak) elements.currentStreak.textContent = this.userData.statistics.bestStreak || 0;
         if (elements.accuracy) elements.accuracy.textContent = `${this.calculateAccuracy()}%`;
 
         this.updateProgressBar();
@@ -234,14 +286,16 @@ class LCMGameEngine {
         const button = target.closest('button') || target; // Handle clicks on button children
         const action = target.dataset.action || target.dataset.mode || target.dataset.difficulty;
         
-        // Mode selection
-        if (target.classList.contains('mode-card')) {
-            this.selectMode(target.dataset.mode);
+        // Mode selection - check for mode-card class on target or parent
+        const modeCard = target.closest('.mode-card');
+        if (modeCard) {
+            this.selectMode(modeCard.dataset.mode);
         }
         
-        // Difficulty selection
-        if (target.classList.contains('difficulty-card')) {
-            this.selectDifficulty(target.dataset.difficulty);
+        // Difficulty selection - check for difficulty-card class on target or parent
+        const difficultyCard = target.closest('.difficulty-card');
+        if (difficultyCard) {
+            this.selectDifficulty(difficultyCard.dataset.difficulty);
         }
         
         // Navigation buttons - check both target and closest button
@@ -383,7 +437,7 @@ class LCMGameEngine {
         this.generateQuestions();
         this.switchScreen('gameScreen');
         this.updateGameUI();
-        this.nextQuestion();
+        this.displayCurrentQuestion();
         
         this.playSound('levelUp');
     }
@@ -526,10 +580,18 @@ class LCMGameEngine {
     }
 
     nextQuestion() {
+        // Check if game should end first
         if (this.gameState.currentQuestion >= this.gameState.totalQuestions) {
             this.endGame();
             return;
         }
+        
+        this.displayCurrentQuestion();
+    }
+
+    displayCurrentQuestion() {
+        // Reset answer flag for new question
+        this.gameState.isAnswering = false;
         
         this.gameState.currentQuestionData = this.gameState.questions[this.gameState.currentQuestion];
         this.gameState.questionStartTime = Date.now();
@@ -550,7 +612,7 @@ class LCMGameEngine {
     updateQuestionDisplay() {
         const question = this.gameState.currentQuestionData;
         
-        // Update question numbers and visual elements
+        // Update question numbers and visual elements (currentQuestion is 0-based, so add 1 for display)
         document.getElementById('currentQuestionNum').textContent = this.gameState.currentQuestion + 1;
         document.getElementById('totalQuestions').textContent = this.gameState.totalQuestions;
         
@@ -588,7 +650,10 @@ class LCMGameEngine {
     }
 
     selectAnswer(selectedAnswer) {
-        if (!this.gameState.isGameActive || this.gameState.isPaused) return;
+        if (!this.gameState.isGameActive || this.gameState.isPaused || this.gameState.isAnswering) return;
+        
+        // Prevent multiple answers for the same question
+        this.gameState.isAnswering = true;
         
         this.clearTimer();
         
@@ -611,6 +676,7 @@ class LCMGameEngine {
         
         // Progress to next question after delay
         setTimeout(() => {
+            // Increment question counter after processing current answer
             this.gameState.currentQuestion++;
             this.nextQuestion();
         }, 2500);
@@ -790,6 +856,7 @@ class LCMGameEngine {
         this.showNotification('Question Skipped', `The answer was ${this.gameState.currentQuestionData.correctAnswer}`, 'warning');
         
         setTimeout(() => {
+            // Increment question counter after skipping
             this.gameState.currentQuestion++;
             this.nextQuestion();
         }, 1500);
@@ -836,7 +903,7 @@ class LCMGameEngine {
     updateGameProgress() {
         const progressBar = document.getElementById('gameProgressBar');
         if (progressBar) {
-            const progress = (this.gameState.currentQuestion / this.gameState.totalQuestions) * 100;
+            const progress = ((this.gameState.currentQuestion + 1) / this.gameState.totalQuestions) * 100;
             progressBar.style.width = `${progress}%`;
         }
     }
@@ -901,7 +968,7 @@ class LCMGameEngine {
         const notification = document.createElement('div');
         notification.className = 'achievement-notification';
         notification.innerHTML = `
-            <div class="achievement-icon">${achievement.icon}</div>
+            <div class="achievement-icon"><i data-lucide="${achievement.icon}"></i></div>
             <div class="achievement-text">
                 <div class="achievement-title">${achievement.name}</div>
                 <div class="achievement-desc">${achievement.description}</div>
@@ -909,6 +976,11 @@ class LCMGameEngine {
         `;
         
         document.body.appendChild(notification);
+        
+        // Initialize Lucide icons for achievement
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
         
         // Animate in
         setTimeout(() => notification.classList.add('show'), 100);
@@ -1025,13 +1097,18 @@ class LCMGameEngine {
             const div = document.createElement('div');
             div.className = 'achievement';
             div.innerHTML = `
-                <div class="achievement-icon">${achievement.icon}</div>
+                <div class="achievement-icon"><i data-lucide="${achievement.icon}"></i></div>
                 <div class="achievement-title">${achievement.name}</div>
                 <div class="achievement-description">${achievement.description}</div>
             `;
             
             container.appendChild(div);
         });
+        
+        // Initialize Lucide icons for achievements
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
     }
 
     formatTime(milliseconds) {
@@ -1140,14 +1217,14 @@ class LCMGameEngine {
         notification.className = `notification ${type}`;
         
         const icons = {
-            success: '✅',
-            error: '❌',
-            warning: '⚠️',
-            info: 'ℹ️'
+            success: 'check-circle',
+            error: 'x-circle',
+            warning: 'alert-triangle',
+            info: 'info'
         };
         
         notification.innerHTML = `
-            <div class="notification-icon">${icons[type] || icons.info}</div>
+            <div class="notification-icon"><i data-lucide="${icons[type] || icons.info}"></i></div>
             <div class="notification-content">
                 <div class="notification-title">${title}</div>
                 <div class="notification-message">${message}</div>
@@ -1155,6 +1232,11 @@ class LCMGameEngine {
         `;
         
         container.appendChild(notification);
+        
+        // Initialize Lucide icons for notification
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
         
         // Animate in
         setTimeout(() => notification.classList.add('show'), 100);
@@ -1377,10 +1459,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize analytics
     window.analytics = new GameAnalytics(window.gameEngine);
     
-    // Initialize AI Assistant
-    if (typeof AIAssistantClient !== 'undefined') {
-        window.aiAssistant = new AIAssistantClient();
-    }
+    // AI Assistant initialization is handled in ai-assistant-client.js
     
     // Expose to global scope for debugging
     if (typeof process !== 'undefined' && process?.env?.NODE_ENV === 'development') {

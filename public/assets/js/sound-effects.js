@@ -1,6 +1,6 @@
 /**
- * Advanced Sound Effects System for LCM Master Pro
- * Professional audio implementation using Web Audio API and Tone.js
+ * Sound Effects System for LCM Master Pro
+ * Audio implementation using Web Audio API and Tone.js
  */
 
 class SoundEffectsEngine {
@@ -30,11 +30,11 @@ class SoundEffectsEngine {
                 this.sfxChain = new Tone.Gain(this.volume).connect(this.masterVolume);
                 this.musicChain = new Tone.Gain(this.volume * 0.3).connect(this.masterVolume);
                 
-                // Advanced audio system initialized
+                // Audio system initialized with Tone.js
             } else {
                 // Fallback to Web Audio API
                 this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                // Basic audio system initialized
+                // Audio system initialized with Web Audio API
             }
         } catch (error) {
             this.isEnabled = false;
@@ -47,7 +47,7 @@ class SoundEffectsEngine {
             return;
         }
         
-        // Advanced sound effects with Tone.js
+        // Sound effects with Tone.js
         this.sounds = {
             // Correct answer sounds
             correct: {
